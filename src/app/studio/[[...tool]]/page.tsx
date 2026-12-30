@@ -26,7 +26,7 @@ export default function StudioPage() {
           <li>
             Set <code>NEXT_PUBLIC_SANITY_PROJECT_ID</code> to your project ID
             (and <code>NEXT_PUBLIC_SANITY_DATASET=production</code>) in{" "}
-            <code>.env.local</code> locally and in your Vercel project&apos;s
+            <code>.env.local</code> locally and in your Netlify site&apos;s
             environment variables.
           </li>
           <li>

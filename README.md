@@ -17,7 +17,7 @@ Then open <http://localhost:3000>.
 
 This site integrates [Sanity](https://www.sanity.io/) for content editing.
 The embedded Sanity Studio is available at **`/studio`** (for example,
-<https://rochester-classical-guitar.vercel.app/studio>).
+<https://rochester-classical-guitar.netlify.app/studio>).
 
 To connect a Sanity project:
 
@@ -25,12 +25,12 @@ To connect a Sanity project:
    `production`.
 2. Copy `.env.example` to `.env.local` and set
    `NEXT_PUBLIC_SANITY_PROJECT_ID` to your project ID. Set the same
-   environment variables in Vercel (Project Settings → Environment
+   environment variables in Netlify (Site configuration → Environment
    Variables).
 3. In your Sanity project's API settings, add your site origins to the CORS
    origins with credentials allowed:
    - `http://localhost:3000`
-   - `https://rochester-classical-guitar.vercel.app`
+   - `https://rochester-classical-guitar.netlify.app`
 4. Redeploy, then visit `/studio` and sign in with your Sanity account.
 
 Content types live in `src/sanity/schemaTypes/`:
@@ -47,10 +47,10 @@ content in `src/data/site.ts`, and `/studio` shows setup instructions.
 Pages refresh from Sanity every 60 seconds, but for immediate updates add a
 webhook so publishing in Sanity revalidates the site right away:
 
-1. Set a `SANITY_REVALIDATE_SECRET` environment variable in Vercel (and
+1. Set a `SANITY_REVALIDATE_SECRET` environment variable in Netlify (and
    `.env.local`) to a long random value.
 2. In Sanity Manage, open your project → API → Webhooks → Create webhook:
-   - **URL:** `https://rochester-classical-guitar.vercel.app/api/revalidate`
+   - **URL:** `https://rochester-classical-guitar.netlify.app/api/revalidate`
    - **Dataset:** `production`
    - **Trigger on:** Create, Update, Delete
    - **Secret:** the same value as `SANITY_REVALIDATE_SECRET`
@@ -101,9 +101,20 @@ npm run dev
 
 ## Deploy
 
-The easiest deployment path is [Vercel](https://vercel.com/): import the GitHub repository, keep the detected Next.js settings, and deploy. Every push to `main` can then publish an updated site automatically.
+This site is deployed on [Netlify](https://www.netlify.com/) from the GitHub
+repository: every push to `main` publishes an updated site automatically.
+Build settings live in `netlify.toml` (Node 22, `npm run build`), and Netlify's
+Next.js runtime is installed automatically.
 
-Netlify and other Next.js hosts will also work.
+Set these environment variables in Netlify (Site configuration → Environment
+variables), with scopes covering Builds and Functions:
+
+- `NEXT_PUBLIC_SANITY_PROJECT_ID`
+- `NEXT_PUBLIC_SANITY_DATASET`
+- `NEXT_PUBLIC_SANITY_API_VERSION`
+- `SANITY_REVALIDATE_SECRET`
+
+Environment variable changes require a redeploy to take effect.
 
 ## Good next steps
 
