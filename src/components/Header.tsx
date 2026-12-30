@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
+  { href: "/events", label: "Calendar" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
