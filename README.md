@@ -42,6 +42,22 @@ Content types live in `src/sanity/schemaTypes/`:
 Until a Sanity project is configured, the site falls back to the placeholder
 content in `src/data/site.ts`, and `/studio` shows setup instructions.
 
+### Instant updates with a revalidation webhook
+
+Pages refresh from Sanity every 60 seconds, but for immediate updates add a
+webhook so publishing in Sanity revalidates the site right away:
+
+1. Set a `SANITY_REVALIDATE_SECRET` environment variable in Vercel (and
+   `.env.local`) to a long random value.
+2. In Sanity Manage, open your project → API → Webhooks → Create webhook:
+   - **URL:** `https://rochester-classical-guitar.vercel.app/api/revalidate`
+   - **Dataset:** `production`
+   - **Trigger on:** Create, Update, Delete
+   - **Secret:** the same value as `SANITY_REVALIDATE_SECRET`
+
+The endpoint (`src/app/api/revalidate/route.ts`) verifies the webhook
+signature, then revalidates the home, Calendar, About, and Contact pages.
+
 ## Edit the fallback content
 
 Start with `src/data/site.ts`. That file contains:

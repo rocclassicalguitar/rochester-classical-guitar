@@ -50,7 +50,9 @@ export async function getUpcomingEvents(): Promise<SocietyEvent[]> {
   }
 
   try {
-    const events = await client.fetch<SanityEvent[]>(upcomingEventsQuery);
+    const events = await client.fetch<SanityEvent[]>(upcomingEventsQuery, {}, {
+      next: { tags: ["sanity", "event"] },
+    });
     return events.map(toSocietyEvent);
   } catch {
     return fallbackEvents;
