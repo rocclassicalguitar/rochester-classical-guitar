@@ -1,8 +1,12 @@
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
-import { events, programs, site } from "@/data/site";
+import { programs, site } from "@/data/site";
+import { getUpcomingEvents } from "@/sanity/lib/events";
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const events = (await getUpcomingEvents()).slice(0, 3);
   return (
     <>
       <section className="hero">

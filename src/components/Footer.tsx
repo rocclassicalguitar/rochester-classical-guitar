@@ -1,7 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/studio")) {
+    return null;
+  }
+
   return (
     <footer className="site-footer">
       <div>

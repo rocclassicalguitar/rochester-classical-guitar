@@ -13,7 +13,36 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
-## Edit the content
+## Edit the content with Sanity
+
+This site integrates [Sanity](https://www.sanity.io/) for content editing.
+The embedded Sanity Studio is available at **`/studio`** (for example,
+<https://rochester-classical-guitar.vercel.app/studio>).
+
+To connect a Sanity project:
+
+1. Create a project at <https://www.sanity.io/manage> with a dataset named
+   `production`.
+2. Copy `.env.example` to `.env.local` and set
+   `NEXT_PUBLIC_SANITY_PROJECT_ID` to your project ID. Set the same
+   environment variables in Vercel (Project Settings → Environment
+   Variables).
+3. In your Sanity project's API settings, add your site origins to the CORS
+   origins with credentials allowed:
+   - `http://localhost:3000`
+   - `https://rochester-classical-guitar.vercel.app`
+4. Redeploy, then visit `/studio` and sign in with your Sanity account.
+
+Content types live in `src/sanity/schemaTypes/`:
+
+- **Event** — title, start/end, venue, description, and ticket URL. Upcoming
+  events are shown on the home page and the Calendar page (`/events`).
+- **Site settings** — title, tagline, description, and contact/social links.
+
+Until a Sanity project is configured, the site falls back to the placeholder
+content in `src/data/site.ts`, and `/studio` shows setup instructions.
+
+## Edit the fallback content
 
 Start with `src/data/site.ts`. That file contains:
 

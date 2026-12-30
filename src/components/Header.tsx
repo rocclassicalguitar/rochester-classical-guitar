@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 
 const nav = [
@@ -9,6 +12,11 @@ const nav = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/studio")) {
+    return null;
+  }
+
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label={`${site.name} home`}>
