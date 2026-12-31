@@ -309,7 +309,7 @@ iframe#nl-badge-frame {
 
 .brand-logo {
   display: block;
-  height: 5.5rem;
+  height: 7rem;
   max-width: min(22rem, 60vw);
   width: auto;
   aspect-ratio: 16 / 9;
