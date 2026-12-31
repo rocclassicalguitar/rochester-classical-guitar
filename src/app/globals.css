@@ -299,3 +299,8 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
   .grid-three { grid-template-columns: 1fr; }
   .section-heading-row, .site-footer { display: block; }
 }
+
+/* Hide the "Powered by Netlify" badge injected on the free plan. */
+iframe#nl-badge-frame {
+  display: none !important;
+}
