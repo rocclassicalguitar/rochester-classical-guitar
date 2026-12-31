@@ -115,10 +115,6 @@ export default function Header() {
           </li>
         </ul>
       </nav>
-
-      <Link className="button button-small" href="/contact">
-        Join us
-      </Link>
     </header>
   );
 }
