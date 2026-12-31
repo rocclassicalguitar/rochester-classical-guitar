@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="footer-links">
         <Link href="/events">Events</Link>
         <Link href="/about">About</Link>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <Link href="/contact">Contact Us</Link>
       </div>
       <p className="copyright">
         © {new Date().getFullYear()} {site.name}
