@@ -20,7 +20,7 @@ const programLinks = [
   },
 ];
 
-export default function Header() {
+export default function Header({ logoUrl }: { logoUrl?: string | null }) {
   const pathname = usePathname();
   const [aboutOpen, setAboutOpen] = useState(false);
   const [programOpen, setProgramOpen] = useState(false);
@@ -37,13 +37,20 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link className="brand" href="/" aria-label={`${site.name} home`}>
-        <span className="brand-mark" aria-hidden="true">
-          <span />
-        </span>
-        <span>
-          <strong>Rochester</strong>
-          <small>Classical Guitar Society</small>
-        </span>
+        {logoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="brand-logo" src={logoUrl} alt={site.name} />
+        ) : (
+          <>
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+            </span>
+            <span>
+              <strong>Rochester</strong>
+              <small>Classical Guitar Society</small>
+            </span>
+          </>
+        )}
       </Link>
 
       <nav aria-label="Main navigation">

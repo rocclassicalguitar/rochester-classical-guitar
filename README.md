@@ -54,7 +54,9 @@ document: pick the recurring event, enter the original occurrence date, and
 choose cancel or reschedule (with optional title/venue/description/ticket
 overrides for that occurrence). The Calendar page expands the next 12 months
 of occurrences and applies exceptions automatically.
-- **Site settings** — title, tagline, description, and contact/social links.
+- **Site settings** — title, navigation logo, favicon, tagline, description,
+  and contact/social links. Upload a logo or favicon image there to replace
+  the built-in defaults; leave them empty to keep the defaults.
 
 Until a Sanity project is configured, the site falls back to the placeholder
 content in `src/data/site.ts`, and `/studio` shows setup instructions.

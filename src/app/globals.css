@@ -305,3 +305,12 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
 iframe#nl-badge-frame {
   display: none !important;
 }
+
+.brand-logo {
+  display: block;
+  max-height: 3.25rem;
+  max-width: min(16rem, 55vw);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
