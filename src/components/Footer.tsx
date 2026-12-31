@@ -17,7 +17,7 @@ export default function Footer() {
         <p>{site.tagline}</p>
       </div>
       <div className="footer-links">
-        <Link href="/events">Events</Link>
+        <Link href="/events">Calendar</Link>
         <Link href="/about">About</Link>
         <Link href="/contact">Contact Us</Link>
       </div>
