@@ -5,7 +5,6 @@ export default function HomePage() {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <p className="eyebrow">{site.city}</p>
         <h1>Music for six strings, shared in good company.</h1>
         <p className="lede">{site.description}</p>
         <div className="hero-actions">
