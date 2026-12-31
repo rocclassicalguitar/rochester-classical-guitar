@@ -36,7 +36,24 @@ To connect a Sanity project:
 Content types live in `src/sanity/schemaTypes/`:
 
 - **Event** — title, start/end, venue, description, and ticket URL. Upcoming
-  events are shown on the home page and the Calendar page (`/events`).
+  occurrences are shown on the Calendar page (`/events`).
+- **Event exception** — cancel or move one occurrence of a recurring event.
+
+### Recurring events
+
+Turn on **Recurring event** on an Event to repeat it daily, weekly, monthly,
+or yearly, every N periods, at the first occurrence's time of day
+(America/New_York, so daylight saving is handled). Monthly and yearly events
+can repeat on the same day of the month or on an nth weekday (for example,
+the first Sunday of every month), and a series can end never, on a date, or
+after a number of occurrences.
+
+To change a single occurrence — for example, move one month from the first
+Sunday to the second, or cancel it entirely — create an **Event exception**
+document: pick the recurring event, enter the original occurrence date, and
+choose cancel or reschedule (with optional title/venue/description/ticket
+overrides for that occurrence). The Calendar page expands the next 12 months
+of occurrences and applies exceptions automatically.
 - **Site settings** — title, tagline, description, and contact/social links.
 
 Until a Sanity project is configured, the site falls back to the placeholder
