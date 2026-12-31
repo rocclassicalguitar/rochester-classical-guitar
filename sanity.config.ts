@@ -7,7 +7,7 @@ import { schemaTypes } from "./src/sanity/schemaTypes";
 
 export default defineConfig({
   name: "rochester-classical-guitar",
-  title: "Rochester Classical Guitar Society",
+  title: "Rochester Classical Guitar",
   basePath: "/studio",
   // The studio route only renders this config once a real project ID
   // is configured; the placeholder keeps imports from crashing before then.
