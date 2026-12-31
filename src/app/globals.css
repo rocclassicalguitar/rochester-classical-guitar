@@ -309,9 +309,9 @@ iframe#nl-badge-frame {
 
 .brand-logo {
   display: block;
-  max-height: 5rem;
+  height: 5.5rem;
   max-width: min(22rem, 60vw);
   width: auto;
-  height: auto;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
