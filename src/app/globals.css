@@ -161,12 +161,13 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
 }
 .nav-submenu-flyout {
   top: -0.5rem;
-  left: calc(100% + 0.25rem);
+  left: auto;
+  right: calc(100% + 0.25rem);
 }
 .nav-submenu-flyout::before {
   top: 0;
-  left: -0.25rem;
-  right: auto;
+  left: auto;
+  right: -0.25rem;
   width: 0.25rem;
   height: 100%;
 }
