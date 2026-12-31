@@ -8,7 +8,7 @@ export default function EventCard({ event }: { event: SocietyEvent }) {
       </p>
       <h3>{event.title}</h3>
       <p className="venue">{event.venue}</p>
-      <p>{event.description}</p>
+      <p className="event-description">{event.description}</p>
       {event.ticketUrl ? (
         <a className="text-link" href={event.ticketUrl}>
           Tickets & details →

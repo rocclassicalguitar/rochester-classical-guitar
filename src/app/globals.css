@@ -254,6 +254,7 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
 }
 .card p { color: var(--muted); }
 .event-card .venue { color: var(--ink); font-weight: 750; }
+.event-description { white-space: pre-line; }
 .text-link { color: var(--wine); font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
 .muted { color: var(--muted); }
 
