@@ -25,7 +25,7 @@ body {
 a { color: inherit; }
 
 h1, h2, h3, .footer-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -71,7 +71,7 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
 }
 .brand strong {
   display: block;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-size: 1.35rem;
 }
 .brand small {
@@ -104,7 +104,11 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  font-weight: 650;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .nav-list a { text-decoration: none; }
 .nav-list a:hover, .text-link:hover { color: var(--wine); }
@@ -115,7 +119,7 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
   border: 0;
   padding: 0;
   font: inherit;
-  font-weight: 650;
+  font-weight: 600;
   color: inherit;
   cursor: pointer;
 }
@@ -145,6 +149,9 @@ code { background: var(--cream); border-radius: 0.3rem; padding: 0.1rem 0.35rem;
 .nav-submenu li { position: relative; }
 .nav-submenu a,
 .nav-submenu .nav-submenu-toggle {
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 1.15rem;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
