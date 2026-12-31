@@ -97,7 +97,7 @@ export default function Header({ logoUrl }: { logoUrl?: string | null }) {
                     aria-expanded={programOpen}
                     onClick={() => setProgramOpen((open) => !open)}
                   >
-                    Program <span aria-hidden="true">◂</span>
+                    Programs <span aria-hidden="true">◂</span>
                   </button>
                   {programOpen && (
                     <ul className="nav-submenu nav-submenu-flyout">
