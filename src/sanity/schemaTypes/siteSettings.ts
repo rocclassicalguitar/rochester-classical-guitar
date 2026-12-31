@@ -24,6 +24,49 @@ export const siteSettingsType = defineType({
     }),
     defineField({ name: "tagline", title: "Tagline", type: "string" }),
     defineField({
+      name: "heroHeadline",
+      title: "Hero headline",
+      type: "string",
+      description: "The large headline on the home page.",
+    }),
+    defineField({
+      name: "heroDescription",
+      title: "Hero description",
+      type: "text",
+      rows: 3,
+      description: "The paragraph under the hero headline.",
+    }),
+    defineField({
+      name: "heroImage",
+      title: "Hero image",
+      type: "image",
+      description:
+        "Optional image shown beside the hero text, replacing the soundhole graphic.",
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: "heroPrimaryButtonLabel",
+      title: "Hero primary button label",
+      type: "string",
+    }),
+    defineField({
+      name: "heroPrimaryButtonUrl",
+      title: "Hero primary button link",
+      type: "string",
+      description: "A path like /events or a full URL.",
+    }),
+    defineField({
+      name: "heroSecondaryButtonLabel",
+      title: "Hero secondary button label",
+      type: "string",
+    }),
+    defineField({
+      name: "heroSecondaryButtonUrl",
+      title: "Hero secondary button link",
+      type: "string",
+      description: "A path like /about/our-story or a full URL.",
+    }),
+    defineField({
       name: "description",
       title: "Description",
       type: "text",
